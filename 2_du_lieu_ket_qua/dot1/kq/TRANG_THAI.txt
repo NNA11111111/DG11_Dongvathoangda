@@ -1,0 +1,14 @@
+Tải và kiểm dữ liệu: ĐẠT (48103 vùng cắt)
+Chạy thử 64 vùng cắt: ĐẠT
+Trích đặc trưng mạng b: ĐẠT (300/300 mảnh, bản cất 887 MB)
+Trích đặc trưng mạng s: ĐẠT (300/300 mảnh, bản cất 444 MB)
+Trích đặc trưng mạng r: ĐẠT (300/300 mảnh, bản cất 2365 MB)
+Bỏ từng vị trí camera, mạng b: ĐẠT
+Chấm 10 seed, mạng b: ĐẠT
+Thống kê mạng b: ĐẠT
+Bỏ từng vị trí camera, mạng s: ĐẠT
+Chấm 10 seed, mạng s: ĐẠT
+Thống kê mạng s: ĐẠT
+Bỏ từng vị trí camera, mạng r: ĐẠT
+Chấm 10 seed, mạng r: ĐẠT
+Thống kê mạng r: ĐẠT
