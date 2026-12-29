@@ -21,7 +21,7 @@ def chay():
                 if q.returncode: return False
             return True
         with cf.ThreadPoolExecutor(3) as ex: ok = all(ex.map(mot, (['so_lieu_bai', 'phan_tich_v4', 'phan_tich_v5'], ['phan_tich_v6', 'phan_tich_v9'], ['phan_tich_v7', 'phan_tich_v8'])))
-        ok = ok and mot(['phan_tich_v10', 'phan_tich_v12', 'phan_tich_v15', 'phan_tich_v16', 'phan_tich_v17', 'phan_tich_v18', 'bang_trong_bai'])
+        ok = ok and mot(['phan_tich_v10', 'phan_tich_v12', 'phan_tich_v15', 'phan_tich_v16', 'phan_tich_v17', 'phan_tich_v18', 'phan_tich_v19', 'phan_tich_v20', 'bang_trong_bai'])
         for n, a in sorted(cu.items()): l, o = khac(a, json.loads((T / '3_phan_tich' / n).read_text(encoding='utf-8'))); ok = ok and l < 1e-6; print(f'  {n}: lệch nhiều nhất {l:.1e}', '' if l < 1e-6 else o)
         b = (R / '3_phan_tich/bang_trong_bai.md').read_text(encoding='utf-8') == (T / '3_phan_tich/bang_trong_bai.md').read_text(encoding='utf-8'); print('  bang_trong_bai.md giống hệt:', b); return ok and b
     finally: shutil.rmtree(T, ignore_errors=True)
