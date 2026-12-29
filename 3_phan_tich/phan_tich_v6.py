@@ -17,14 +17,14 @@ def tom(D):
     n = len(D); lo95, hi95 = stats.t.interval(.95, n - 1, D.mean(), stats.sem(D)); lo90, hi90 = stats.t.interval(.90, n - 1, D.mean(), stats.sem(D))
     if n <= 14: p = np.mean([abs(np.dot(s, D)) >= abs(D.sum()) - 1e-9 for s in itertools.product((1, -1), repeat=n)])
     else:
-        if n not in DAU: DAU[n] = np.random.default_rng(11).integers(0, 2, size=(200000, n)).astype(np.float32) * 2 - 1
+        if n not in DAU: DAU[n] = np.random.default_rng(11).integers(0, 2, size=(200000, n)).astype(np.float64) * 2 - 1
         S = DAU[n]; p = (np.count_nonzero(np.abs(S @ D) >= abs(D.sum()) - 1e-9) + 1) / 200001
     return dict(tb=f(D.mean()), kt95=[f(lo95), f(hi95)], kt90=[f(lo90), f(hi90)], p=f(p), giam=[int((D < -1e-9).sum()), n])
 def holm(p): o = sorted(p, key=p.get); c = 0; r = {}; [r.__setitem__(k, f(c := max(c, min(1, (len(o) - i) * p[k])))) for i, k in enumerate(o)]; return r
 RUT = {}   # các lượt lấy mẫu lại chuỗi chụp, dùng chung khi cùng số chuỗi
 def boot(d, k, x, B=4000):
     u, i = np.unique(d['seq'][k], return_inverse=True); n = np.bincount(i); z = np.bincount(i, weights=x[k])
-    if len(u) not in RUT: RUT[len(u)] = np.random.default_rng(3).multinomial(len(u), np.full(len(u), 1 / len(u)), size=B).astype(np.float32)
+    if len(u) not in RUT: RUT[len(u)] = np.random.default_rng(3).multinomial(len(u), np.full(len(u), 1 / len(u)), size=B).astype(np.float64)
     W = RUT[len(u)]; return [f(q) for q in np.percentile(100 * (W @ z) / (W @ n), [2.5, 97.5])]
 
 # 1. Giả thuyết ghi trước

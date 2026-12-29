@@ -31,9 +31,9 @@ for s in TAP:
 # 3. Bootstrap theo cụm, dùng chung mẫu cho mọi phép so trên cùng một tập
 def cum(t, g):
     _, i = np.unique(g[sp == t], return_inverse=True); r = np.random.default_rng(0); n = np.bincount(i)
-    return i, np.concatenate([r.multinomial(len(n), np.full(len(n), 1 / len(n)), size=200).astype(np.float32) for _ in range(B // 200)])
+    return i, np.concatenate([r.multinomial(len(n), np.full(len(n), 1 / len(n)), size=200) for _ in range(B // 200)])
 CUM = {(t, k): cum(t, g) for t in ('cis_test', 'trans_test') for k, g in (('chuoi', sq), ('vi_tri', lo))}
-def bs(tu, mau, t, k): i, W = CUM[t, k]; return 100 * (W @ np.bincount(i, weights=tu).astype(np.float32)) / (W @ np.bincount(i, weights=mau).astype(np.float32))
+def bs(tu, mau, t, k): i, W = CUM[t, k]; nguyen = lambda x: np.rint(np.bincount(i, weights=x)).astype(np.int64); return 10 * (W @ nguyen(10 * tu)) / (W @ nguyen(mau))   # mười lần chạy nên 10 * tu là số nguyên; tính bằng số nguyên thì mọi máy ra cùng một kết quả
 def ci(x): return [float(z) for z in np.percentile(x, [2.5, 97.5])]
 def so(m, a, b, t):
     k = sp == t; d = OK[m, a][:, k].mean(0) - OK[m, b][:, k].mean(0); x = bs(d, np.ones(k.sum()), t, 'chuoi'); L = [d[lo[k] == l].mean() for l in np.unique(lo[k])]

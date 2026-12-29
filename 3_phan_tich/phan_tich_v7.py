@@ -19,15 +19,15 @@ def vt(t, m, *cap): d, k = NHOM[t]; return tb_vt(sum(s * OK[bo(t), m, v] for s, 
 DAU, RUT = {}, {}
 def tom(D):
     n = len(D); lo95, hi95 = stats.t.interval(.95, n - 1, D.mean(), stats.sem(D)); lo90, hi90 = stats.t.interval(.90, n - 1, D.mean(), stats.sem(D))
-    if n not in DAU: DAU[n] = np.array(list(itertools.product((1, -1), repeat=n)), np.float32) if n <= 14 else np.random.default_rng(11).integers(0, 2, size=(200000, n)).astype(np.float32) * 2 - 1
+    if n not in DAU: DAU[n] = np.array(list(itertools.product((1, -1), repeat=n)), np.float64) if n <= 14 else np.random.default_rng(11).integers(0, 2, size=(200000, n)).astype(np.float64) * 2 - 1
     h = np.abs(DAU[n] @ D) >= abs(D.sum()) - 1e-6; p = h.mean() if n <= 14 else (h.sum() + 1) / (len(h) + 1); return dict(tb=f(D.mean()), kt95=[f(lo95), f(hi95)], kt90=[f(lo90), f(hi90)], p=f(p), giam=[int((D < -1e-9).sum()), n])
 def holm(p):
     o = sorted(p, key=p.get); c = 0; r = {}
     for i, k in enumerate(o): c = max(c, min(1, (len(o) - i) * p[k])); r[k] = f(c)
     return r
 def boot(s, x, B=2000):
-    u, i = np.unique(s, return_inverse=True); n = np.bincount(i).astype(np.float32); z = np.bincount(i, weights=x).astype(np.float32)
-    if len(u) not in RUT: RUT[len(u)] = np.random.default_rng(3).multinomial(len(u), np.full(len(u), 1 / len(u)), size=B).astype(np.float32)
+    u, i = np.unique(s, return_inverse=True); n = np.bincount(i).astype(np.float64); z = np.bincount(i, weights=x).astype(np.float64)
+    if len(u) not in RUT: RUT[len(u)] = np.random.default_rng(3).multinomial(len(u), np.full(len(u), 1 / len(u)), size=B).astype(np.float64)
     W = RUT[len(u)]; return [f(q) for q in np.percentile(100 * (W @ z) / (W @ n), [2.5, 97.5])]
 ra = {}
 

@@ -20,9 +20,10 @@ def doi_dau(D):   # kiểm định đổi dấu trên các vị trí: liệt kê
 def theo_vi_tri(d, s): k = sp == s; return np.array([100 * d[k & (lo == l)].mean() for l in sorted(set(lo[k]), key=int)])
 def tom(D):
     n, tb, se = len(D), D.mean(), D.std(ddof=1) / len(D) ** .5; a, b = stats.t.ppf([.975, .95], n - 1); return dict(tb=f(tb), kt95=[f(tb - a * se), f(tb + a * se)], kt90=[f(tb - b * se), f(tb + b * se)], p=doi_dau(D), giam=[int((D < 0).sum()), n], tuong_duong=bool(tb - b * se > -BIEN and tb + b * se < BIEN))
-def mau(s, g, B=2000): _, i = np.unique(g[sp == s], return_inverse=True); return i, rng.multinomial(i.max() + 1, np.full(i.max() + 1, 1 / (i.max() + 1)), size=B).astype(np.float32)
+def mau(s, g, B=2000): _, i = np.unique(g[sp == s], return_inverse=True); return i, rng.multinomial(i.max() + 1, np.full(i.max() + 1, 1 / (i.max() + 1)), size=B)
 BT = {s: mau(s, sq) for s in ('cis_val', 'cis_test', 'trans_test')}
-def bs(x, s): i, W = BT[s]; return 100 * (W @ np.bincount(i, weights=x[sp == s]).astype(np.float32)) / (W @ np.bincount(i).astype(np.float32))
+nguyen = lambda i, x: np.rint(10 * np.bincount(i, weights=x)).astype(np.int64)   # mười lần chạy nên tổng số lần đúng là số nguyên; tính bằng số nguyên thì mọi máy ra cùng một kết quả
+def bs(x, s): i, W = BT[s]; return 10 * (W @ nguyen(i, x[sp == s])) / (W @ np.bincount(i))
 pc = lambda x, a=95: [f(z) for z in np.percentile(x, [(100 - a) / 2, 50 + a / 2])]
 
 # A. So với đệm 15%: vị trí là đơn vị (mỗi vị trí một phiếu), chuỗi chụp là phép kiểm phụ
@@ -50,9 +51,9 @@ tg = lambda r: dt.datetime.fromisoformat(r['date']).timestamp(); by = collection
 gan = np.array([np.abs(by[str(r['loc'])] - tg(r)).min() / 3600 if str(r['loc']) in by else np.inf for r in T]); cung = np.array([(str(r['loc']), r['date'][:10]) in ngay for r in T]); trung = np.isin(sq, list(s0)); C = ra['cis_val'] = {'cung_ngay': {s: f(100 * cung[sp == s].mean()) for s in ('cis_val', 'cis_test')}, 'duoi_1h': {s: f(100 * (gan[sp == s] < 1).mean()) for s in ('cis_val', 'cis_test')}, 'so_chuoi': int(len(set(sq[sp == 'cis_val']))), 'chuoi_trung': int(len(set(sq[sp == 'cis_val']) & s0)), 'chon': {}}
 def dem_chon(X): c = collections.Counter(X.argmax(0).tolist()); return {P[k]: f(100 * n / X.shape[1]) for k, n in sorted(c.items())}
 for m in M:
-    i, W = BT['cis_val']; k = sp == 'cis_test'; _, j = np.unique(sq[k], return_inverse=True); n = C['so_chuoi']; U = np.zeros((2000, j.max() + 1), np.float32); r2 = np.random.default_rng(1)
+    i, W = BT['cis_val']; k = sp == 'cis_test'; _, j = np.unique(sq[k], return_inverse=True); n = C['so_chuoi']; U = np.zeros((2000, j.max() + 1), np.int64); r2 = np.random.default_rng(1)
     for z in U: z[r2.choice(j.max() + 1, n, replace=False)] = 1
-    con = np.stack([(U @ np.bincount(j, weights=OK[m, v][k]).astype(np.float32)) / (U @ np.bincount(j).astype(np.float32)) for v in P]); g = (sp == 'cis_val') & ~trung; rong_ = lambda d: f(sum(z for q, z in d.items() if q in ('p40', 'p60', 'p100'))); a, b = dem_chon(np.stack([bs(OK[m, v], 'cis_val') for v in P])), dem_chon(con)
+    con = np.stack([(U @ nguyen(j, OK[m, v][k])) / (U @ np.bincount(j)) for v in P]); g = (sp == 'cis_val') & ~trung; rong_ = lambda d: f(sum(z for q, z in d.items() if q in ('p40', 'p60', 'p100'))); a, b = dem_chon(np.stack([bs(OK[m, v], 'cis_val') for v in P])), dem_chon(con)
     C['chon'][m] = dict(cis_val=max(P, key=lambda v: acc(m, v, 'cis_val')), bo_trung=max(P, key=lambda v: OK[m, v][g].mean()), dinh_cis_test=max(P, key=lambda v: acc(m, v, 'cis_test')), bo_vi_tri=max(P, key=lambda v: np.mean([np.mean(z) for z in L[m][v].values()])), lay_mau_cis_val=a, lay_mau_cis_test=b, rong_cis_val=rong_(a), rong_cis_test=rong_(b))
 ra['quy_tac'] = {t: dict(chon={m: C['chon'][m][t] if t != 'co_dinh' else 'p15' for m in M}, acc={m: f(acc(m, C['chon'][m][t] if t != 'co_dinh' else 'p15', 'trans_test')) for m in M}) for t in ('bo_vi_tri', 'cis_val', 'dinh_cis_test', 'co_dinh')}; [q.update(tb=f(np.mean(list(q['acc'].values())))) for q in ra['quy_tac'].values()]
 

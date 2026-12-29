@@ -12,13 +12,13 @@ for t, (y, k, _, d) in ND.items():
     for m in M4:
         g = {v: np.array([F1(p[k].astype(int), y[k], C) for p in du(t, m, v)]) * 100 for v in ('p15', 'p40', 'p100')}; ra['f1'][t][m] = {v: f((g[v] - g['p15']).mean()) for v in ('p40', 'p100')} | {'p15': f(g['p15'].mean())}
 # sức phát hiện của phép kiểm H1: dịch các chênh lệch 40% quan sát được để trung bình đúng bằng −1 hoặc −2 điểm, lấy mẫu lại 53 vị trí, chạy đúng quy trình đổi dấu + Holm trên năm mức
-loc = Q['loc'].to_numpy(); y, k, _, _ = ND['moi']; RONG = ['p20', 'p25', 'p40', 'p60', 'p100']; vt = lambda m, v: 100 * pd.Series(((du('moi', m, v) == y).mean(0) - (du('moi', m, 'p15') == y).mean(0))[k]).groupby(loc[k]).mean().to_numpy(); r = np.random.default_rng(7); S = (r.integers(0, 2, size=(2000, 53)) * 2 - 1).astype(np.float32); ra['suc_manh'] = {}
+loc = Q['loc'].to_numpy(); y, k, _, _ = ND['moi']; RONG = ['p20', 'p25', 'p40', 'p60', 'p100']; vt = lambda m, v: 100 * pd.Series(((du('moi', m, v) == y).mean(0) - (du('moi', m, 'p15') == y).mean(0))[k]).groupby(loc[k]).mean().to_numpy(); r = np.random.default_rng(7); S = (r.integers(0, 2, size=(2000, 53)) * 2 - 1).astype(np.float64); ra['suc_manh'] = {}
 for m in 'bsr':
     D = np.stack([vt(m, v) for v in RONG]); ra['suc_manh'][m] = {}
     for h in (1, 2):
         X = D.copy(); X[2] += -h - X[2].mean(); n = 0
         for _ in range(1000):
-            E = X[:, r.integers(0, 53, 53)].astype(np.float32); p = ((np.abs(E @ S.T) >= np.abs(E.sum(1))[:, None] - 1e-3).sum(1) + 1) / 2001; o = np.argsort(p); c = np.maximum.accumulate(np.minimum(1, p[o] * (5 - np.arange(5)))); n += c[list(o).index(2)] < .05 and E[2].mean() < 0
+            E = X[:, r.integers(0, 53, 53)].astype(np.float64); p = ((np.abs(E @ S.T) >= np.abs(E.sum(1))[:, None] - 1e-3).sum(1) + 1) / 2001; o = np.argsort(p); c = np.maximum.accumulate(np.minimum(1, p[o] * (5 - np.arange(5)))); n += c[list(o).index(2)] < .05 and E[2].mean() < 0
         ra['suc_manh'][m][str(h)] = n / 10
 # khung bị mép ảnh cắt làm đổi tỉ lệ: méo ở 15% so với 100%
 def ti_le(d, p): b = np.array(d.box.tolist()); w, h = d.W.to_numpy(), d.H.to_numpy(); x1, y1, x2, y2 = b[:, 0] - p * b[:, 2], b[:, 1] - p * b[:, 3], b[:, 0] + (1 + p) * b[:, 2], b[:, 1] + (1 + p) * b[:, 3]; q = (np.minimum(w, x2) - np.maximum(0, x1)) / (np.minimum(h, y2) - np.maximum(0, y1)); return q

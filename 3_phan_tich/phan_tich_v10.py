@@ -6,12 +6,12 @@ sys.stdout.reconfigure(encoding='utf-8'); O = Path(__file__).resolve().parent; G
 Z = {k: zipfile.ZipFile(O.parent / '2_du_lieu_ket_qua' / f'DG11_dot{k}.zip') for k in (2, 3, 5)}
 J = lambda k, t: json.loads(Z[k].read('kq/' + t)); A = lambda k, t: np.load(io.BytesIO(Z[k].read('kq/' + t)))
 P9 = ['p0', 'p5', 'p10', 'p15', 'p20', 'p25', 'p40', 'p60', 'p100']; RONG = P9[4:]; W3 = ['p40', 'p60', 'p100']; M4 = 'bsrc'; ra = {}; E0 = 1e-9
-RG = np.random.default_rng(10).choice(np.array([1, -1], np.int8), size=(200000, 53)).astype(np.float32)
+RG = np.random.default_rng(10).choice(np.array([1, -1], np.int8), size=(200000, 53)).astype(np.float64)
 
 def doi_dau(x):
     n = len(x)
     if n <= 12: return float((np.abs(np.array(list(itertools.product((1, -1), repeat=n))) @ x) >= abs(x.sum()) - 1e-9).mean())
-    return float((np.sum(np.abs(RG[:, :n] @ x.astype(np.float32)) >= abs(x.sum()) - 1e-4) + 1) / 200001)
+    return float((np.sum(np.abs(RG[:, :n] @ x.astype(np.float64)) >= abs(x.sum()) - 1e-4) + 1) / 200001)
 def tom(x, p=True):
     x = np.asarray(x, float); n = len(x); se = stats.sem(x); a, b = stats.t.ppf([.975, .95], n - 1)
     q = dict(tb=float(x.mean()), nua=float(a * se), kt95=[float(x.mean() - a * se), float(x.mean() + a * se)], kt90=[float(x.mean() - b * se), float(x.mean() + b * se)], giam=int((x < -E0).sum()), tang=int((x > E0).sum()), n=n)
