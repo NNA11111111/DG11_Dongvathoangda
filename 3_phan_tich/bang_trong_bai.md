@@ -31,14 +31,20 @@ Gộp mọi vùng cắt, trung bình ± độ lệch chuẩn qua mười lần c
 
 Điểm phần trăm, trung bình theo vị trí ± nửa khoảng tin cậy 95%. Macro-F1: đổi từ α = 0,15 lên 1,00, gộp mọi vùng cắt; \* là khoảng tin cậy 95% không chứa 0.
 
-## Bảng 3. Điểm ảnh trên con vật so với lượng nền
+## Bảng 3. Cỡ con vật trong ảnh vào so với nền
 
 | Phép so | Mạng | Caltech, 9 | Caltech, 53 | Serengeti, 44 |
 |---|---|---|---|---|
 | Cùng vùng cắt (α = 1,00), cạnh khung từ 75 lên 173 điểm ảnh | ViT-B | +6.35 ± 2.87 | +5.17 ± 1.54 | +1.25 ± 0.57 |
 | Cùng vùng cắt (α = 1,00), cạnh khung từ 75 lên 173 điểm ảnh | ViT-S | +7.98 ± 3.18 | +7.38 ± 1.57 | +1.19 ± 0.91 |
+| Cùng vùng cắt, chỉ phóng từ 224 lên 518, không thêm chi tiết | ViT-B | +6.27 ± 2.61 | +4.42 ± 1.33 | +0.96 ± 0.58 |
+| Cùng vùng cắt, chỉ phóng từ 224 lên 518, không thêm chi tiết | ViT-S | +8.31 ± 3.29 | +7.13 ± 1.69 | +1.30 ± 0.84 |
+| Cùng vùng cắt ở 518, thêm chi tiết thật | ViT-B | +0.08 ± 0.47 | +0.75 ± 0.85 | +0.29 ± 0.31 |
+| Cùng vùng cắt ở 518, thêm chi tiết thật | ViT-S | −0.33 ± 0.91 | +0.25 ± 0.67 | −0.11 ± 0.40 |
 | Cùng khoảng 172 điểm ảnh, α từ 0,15 lên 1,00 | ViT-B | +0.01 ± 1.79 | +1.39 ± 1.34 | +2.10 ± 0.69 |
 | Cùng khoảng 172 điểm ảnh, α từ 0,15 lên 1,00 | ViT-S | −1.12 ± 1.57 | +2.13 ± 1.52 | +2.33 ± 0.91 |
+
+Dòng thứ hai cộng dòng thứ ba bằng dòng thứ nhất. Bài chỉ in dòng thứ nhất, thứ hai và thứ tư.
 
 ## Bảng 4. Tách mức đổi ở α = 1,00
 
@@ -66,3 +72,18 @@ Gộp mọi vùng cắt, trung bình ± độ lệch chuẩn qua mười lần c
 | ViT-S và ResNet-50 học lại | Gộp bốn mạng, bốn α | 4 | +0.72 ± 0.27 | +1.12 ± 0.58 | +3.26 ± 0.46 |
 
 Dòng cố định 15% ghi độ chính xác; các dòng khác ghi mức hơn so với dòng đó.
+
+## Số phụ. Mức đổi ở α = 1,00 theo cỡ con vật (mục 4.2 của bài)
+
+| Bộ ảnh | Cạnh con vật (điểm ảnh) | Vùng cắt | ViT-B | ViT-S | ResNet-50 | BioCLIP 2 |
+|---|---|---|---|---|---|---|
+| Caltech, 53 | 0 đến 64 | 1,119 | −0.97 ± 4.56 | −4.01 ± 6.38 | −6.79 ± 7.18 | +4.75 ± 5.95 |
+| Caltech, 53 | 64 đến 128 | 3,897 | −4.78 ± 2.65 | −3.89 ± 2.50 | −3.86 ± 2.60 | +4.12 ± 2.51 |
+| Caltech, 53 | 128 đến 256 | 3,550 | −4.74 ± 2.63 | −6.23 ± 2.39 | −6.06 ± 2.53 | +1.47 ± 1.65 |
+| Caltech, 53 | từ 256 | 1,876 | −2.62 ± 1.57 | −3.51 ± 1.64 | −3.94 ± 2.62 | +0.47 ± 1.00 |
+| Serengeti, 44 | 0 đến 64 | 1,111 | +7.06 ± 2.31 | +6.78 ± 2.92 | +7.87 ± 3.66 | +10.99 ± 3.05 |
+| Serengeti, 44 | 64 đến 128 | 1,294 | +1.04 ± 1.85 | +0.82 ± 1.97 | −0.59 ± 2.82 | +4.82 ± 1.98 |
+| Serengeti, 44 | 128 đến 256 | 1,878 | −0.87 ± 1.21 | −2.15 ± 1.65 | −3.21 ± 1.92 | +1.00 ± 1.10 |
+| Serengeti, 44 | từ 256 | 3,001 | −0.51 ± 0.87 | −0.87 ± 0.98 | −0.32 ± 1.24 | −0.34 ± 0.88 |
+
+Cạnh con vật: căn bậc hai của diện tích khung, đo khi cạnh dài của ảnh là 1.024 điểm ảnh. Chỉ tính vị trí có từ 10 vùng cắt thuộc nhóm.
