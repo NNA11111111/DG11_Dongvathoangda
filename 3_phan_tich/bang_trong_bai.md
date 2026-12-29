@@ -17,40 +17,30 @@ Gộp mọi vùng cắt, trung bình ± độ lệch chuẩn qua mười lần c
 
 ## Bảng 2. Đổi độ rộng ở vị trí camera mới
 
-| Mạng | Caltech 53: α = 0,15 (%) | Caltech 53: 0,40 − 0,15 | Caltech 53: 1,00 − 0,15 | Caltech 53: Macro-F1 | Serengeti 44: α = 0,15 (%) | Serengeti 44: 0,40 − 0,15 | Serengeti 44: 1,00 − 0,15 | Serengeti 44: Macro-F1 |
-|---|---|---|---|---|---|---|---|---|
-| ViT-S | 76.71 | −0.99 ± 1.11 | −5.25 ± 1.78 | −4.99\* | 78.64 | +0.70 ± 0.72 | +1.14 ± 1.21 | +0.15 |
-| ViT-B | 82.45 | −0.53 ± 1.07 | −3.79 ± 1.69 | −4.53\* | 82.35 | +0.78 ± 0.57 | +0.85 ± 0.77 | +0.18 |
-| ViT-L | 87.04 | −1.01 ± 0.70 | −2.75 ± 1.46 | −3.15\* | 84.82 | +0.19 ± 0.61 | +1.23 ± 0.77 | +1.05\* |
-| ResNet-50 | 66.70 | −0.84 ± 1.10 | −4.73 ± 1.73 | −4.07\* | 72.49 | +0.66 ± 0.78 | +0.72 ± 1.28 | −1.02 |
-| CLIP ViT-L | 74.75 | −0.01 ± 1.27 | −2.41 ± 1.89 | −0.23 | 74.03 | +1.30 ± 0.68 | +2.21 ± 0.99 | +1.97\* |
-| BioCLIP 2 | 84.34 | +1.35 ± 0.81 | +2.22 ± 1.78 | +4.16\* | 77.39 | +1.01 ± 0.71 | +2.25 ± 1.00 | +2.10\* |
-| ViT-S, học lại | 83.41 | −1.86 ± 1.04 | −5.51 ± 1.83 | −6.02\* | 83.81 | +0.00 ± 0.73 | +0.48 ± 0.79 | +0.14 |
-| ResNet-50, học lại | 76.56 | −1.38 ± 1.62 | −5.46 ± 2.05 | −5.31\* | 77.72 | +1.93 ± 0.65 | +2.45 ± 0.79 | +2.52\* |
-| BioCLIP 2, LoRA | 86.61 | – | +0.68 ± 1.26 | +2.58\* | 80.79 | – | +2.58 ± 1.15 | +2.51\* |
+| Mạng | Caltech 53: α = 0,15 (%) | Caltech 53: 0 − 0,15 | Caltech 53: 0,40 − 0,15 | Caltech 53: 1,00 − 0,15 | Caltech 53: Macro-F1 | Serengeti 44: α = 0,15 (%) | Serengeti 44: 0 − 0,15 | Serengeti 44: 0,40 − 0,15 | Serengeti 44: 1,00 − 0,15 | Serengeti 44: Macro-F1 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ViT-S | 76.71 | +1.12 ± 1.23 | −0.99 ± 1.11 | −5.25 ± 1.78 | −4.99\* | 78.64 | −0.98 ± 0.71 | +0.70 ± 0.72 | +1.14 ± 1.21 | +0.15 |
+| ViT-B | 82.45 | −0.41 ± 0.78 | −0.53 ± 1.07 | −3.79 ± 1.69 | −4.53\* | 82.35 | −1.55 ± 0.73 | +0.78 ± 0.57 | +0.85 ± 0.77 | +0.18 |
+| ViT-L | 87.04 | −0.59 ± 0.66 | −1.01 ± 0.70 | −2.75 ± 1.46 | −3.15\* | 84.82 | −1.24 ± 0.68 | +0.19 ± 0.61 | +1.23 ± 0.77 | +1.05\* |
+| ResNet-50 | 66.70 | −1.65 ± 1.07 | −0.84 ± 1.10 | −4.73 ± 1.73 | −4.07\* | 72.49 | −0.99 ± 0.80 | +0.66 ± 0.78 | +0.72 ± 1.28 | −1.02 |
+| CLIP ViT-L | 74.75 | −2.10 ± 1.01 | −0.01 ± 1.27 | −2.41 ± 1.89 | −0.23 | 74.03 | −1.86 ± 0.91 | +1.30 ± 0.68 | +2.21 ± 0.99 | +1.97\* |
+| BioCLIP 2 | 84.34 | −3.10 ± 0.89 | +1.35 ± 0.81 | +2.22 ± 1.78 | +4.16\* | 77.39 | −3.13 ± 0.93 | +1.01 ± 0.71 | +2.25 ± 1.00 | +2.10\* |
+| ViT-S, học lại | 83.41 | +0.96 ± 0.81 | −1.86 ± 1.04 | −5.51 ± 1.83 | −6.02\* | 83.81 | −1.60 ± 0.85 | +0.00 ± 0.73 | +0.48 ± 0.79 | +0.14 |
+| ResNet-50, học lại | 76.56 | −0.35 ± 1.07 | −1.38 ± 1.62 | −5.46 ± 2.05 | −5.31\* | 77.72 | −0.17 ± 0.65 | +1.93 ± 0.65 | +2.45 ± 0.79 | +2.52\* |
+| BioCLIP 2, LoRA | 86.61 | – | – | +0.68 ± 1.26 | +2.58\* | 80.79 | – | – | +2.58 ± 1.15 | +2.51\* |
 
 Điểm phần trăm, trung bình theo vị trí ± nửa khoảng tin cậy 95%. Macro-F1: đổi từ α = 0,15 lên 1,00, gộp mọi vùng cắt; \* là khoảng tin cậy 95% không chứa 0.
 
-## Bảng 3. Cỡ con vật trong ảnh vào so với nền
+## Bảng 3. Lợi khi ảnh vào lớn hơn, α = 1,00
 
 | Phép so | Mạng | Caltech, 9 | Caltech, 53 | Serengeti, 44 |
 |---|---|---|---|---|
-| Cùng vùng cắt (α = 1,00), cạnh khung từ 75 lên 173 điểm ảnh | ViT-B | +6.35 ± 2.87 | +5.17 ± 1.54 | +1.25 ± 0.57 |
-| Cùng vùng cắt (α = 1,00), cạnh khung từ 75 lên 173 điểm ảnh | ViT-S | +7.98 ± 3.18 | +7.38 ± 1.57 | +1.19 ± 0.91 |
-| Cùng vùng cắt, chỉ phóng từ 224 lên 518, không thêm chi tiết | ViT-B | +6.27 ± 2.61 | +4.42 ± 1.33 | +0.96 ± 0.58 |
-| Cùng vùng cắt, chỉ phóng từ 224 lên 518, không thêm chi tiết | ViT-S | +8.31 ± 3.29 | +7.13 ± 1.69 | +1.30 ± 0.84 |
-| Cùng vùng cắt ở 518, thêm chi tiết thật | ViT-B | +0.08 ± 0.47 | +0.75 ± 0.85 | +0.29 ± 0.31 |
-| Cùng vùng cắt ở 518, thêm chi tiết thật | ViT-S | −0.33 ± 0.91 | +0.25 ± 0.67 | −0.11 ± 0.40 |
-| Cùng khoảng 172 điểm ảnh, α từ 0,15 lên 1,00 | ViT-B | +0.01 ± 1.79 | +1.39 ± 1.34 | +2.10 ± 0.69 |
-| Cùng khoảng 172 điểm ảnh, α từ 0,15 lên 1,00 | ViT-S | −1.12 ± 1.57 | +2.13 ± 1.52 | +2.33 ± 0.91 |
-| Cùng vùng cắt (α = 1,00), cạnh khung từ 75 lên 173 điểm ảnh | ResNet-50 | −3.00 ± 3.27 | −2.71 ± 2.06 | – |
-| Cùng vùng cắt, chỉ phóng từ 224 lên 518, không thêm chi tiết | ResNet-50 | −2.18 ± 4.08 | −4.22 ± 1.67 | – |
-| Cùng vùng cắt ở 518, thêm chi tiết thật | ResNet-50 | −0.82 ± 1.96 | +1.51 ± 1.39 | – |
-| Cùng khoảng 172 điểm ảnh, α từ 0,15 lên 1,00 | ResNet-50 | −11.88 ± 3.43 | −7.44 ± 1.89 | – |
+| Ảnh vào 518 thay vì 224, cạnh khung từ 75 lên 173 điểm ảnh | ViT-B | +6.35 ± 2.87 | +5.17 ± 1.54 | +1.25 ± 0.57 |
+| Ảnh vào 518 thay vì 224, cạnh khung từ 75 lên 173 điểm ảnh | ViT-S | +7.98 ± 3.18 | +7.38 ± 1.57 | +1.19 ± 0.91 |
+| Chỉ phóng từ 224 lên 518, không thêm chi tiết | ViT-B | +6.27 ± 2.61 | +4.42 ± 1.33 | +0.96 ± 0.58 |
+| Chỉ phóng từ 224 lên 518, không thêm chi tiết | ViT-S | +8.31 ± 3.29 | +7.13 ± 1.69 | +1.30 ± 0.84 |
 
-Với mỗi mạng, phép so thứ hai cộng phép so thứ ba bằng phép so thứ nhất. Bài in phép so thứ nhất, thứ hai và thứ tư. ResNet-50 (đợt 10) không chạy ở Serengeti.
-
-## Bảng 4. Tách mức đổi ở α = 1,00
+## Hình 3. Ba bước của mức đổi ở α = 1,00
 
 | Bộ ảnh | Bước | ViT-B | ViT-S | ResNet-50 | BioCLIP 2 |
 |---|---|---|---|---|---|
@@ -63,7 +53,7 @@ Với mỗi mạng, phép so thứ hai cộng phép so thứ ba bằng phép so 
 | Serengeti, 44 | Nền thật | +3.69 ± 0.99 | +3.47 ± 0.82 | +3.84 ± 1.34 | +5.53 ± 0.98 |
 | Serengeti, 44 | Tổng | +0.85 ± 0.77 | +1.14 ± 1.21 | +0.72 ± 1.28 | +2.25 ± 1.00 |
 
-## Bảng 5. Mức đổi ở α = 1,00 tại Caltech khi đổi vị trí học
+## Bảng 4. Mức đổi ở α = 1,00 tại Caltech khi đổi vị trí học
 
 | Học ở đâu | Kiểm ở đâu | ViT-B | ViT-S | ResNet-50 | BioCLIP 2 |
 |---|---|---|---|---|---|
@@ -75,9 +65,9 @@ Với mỗi mạng, phép so thứ hai cộng phép so thứ ba bằng phép so 
 | Thấp nhất đến cao nhất trong 100 bộ | 42 vị trí | −5.5 đến −0.5 | −10.5 đến −1.0 | −7.5 đến −0.1 | −0.8 đến +4.8 |
 | Số bộ có mức đổi thấp hơn bộ gốc, trong 100 bộ | 42 vị trí | 18 | 24 | 11 | 52 |
 
-Mạng đóng băng, ảnh 224 px. Dòng thứ tư là khoảng tin cậy cho một bộ mười vị trí bất kỳ, gồm cả sai số do chọn vị trí học và do vị trí kiểm.
+Mạng đóng băng, ảnh 224 px. Dòng thứ tư là khoảng tin cậy cho một bộ mười vị trí bất kỳ, gồm cả sai số do chọn vị trí học và do vị trí kiểm. Bài không in hai dòng đếm số bộ.
 
-## Bảng 6. Các cách chọn hoặc gộp độ rộng
+## Bảng 5. Các cách chọn hoặc gộp độ rộng
 
 | Nhóm mạng | Cách | Số lượt chạy | Caltech, 9 | Caltech, 53 | Serengeti, 44 |
 |---|---|---|---|---|---|
@@ -89,7 +79,7 @@ Mạng đóng băng, ảnh 224 px. Dòng thứ tư là khoảng tin cậy cho m�
 | ViT-S và ResNet-50 học lại | Học với α ngẫu nhiên, gộp bốn α | 4 | −0.12 ± 0.58 | +0.61 ± 0.81 | +1.98 ± 0.48 |
 | ViT-S và ResNet-50 học lại | Gộp bốn mạng, bốn α | 4 | +0.72 ± 0.27 | +1.12 ± 0.58 | +3.26 ± 0.46 |
 
-Dòng cố định 15% ghi độ chính xác; các dòng khác ghi mức hơn so với dòng đó.
+Dòng cố định 15% ghi độ chính xác; các dòng khác ghi mức hơn so với dòng đó. Bài không in hai dòng học với α ngẫu nhiên.
 
 ## Số phụ. Mức đổi ở α = 1,00 theo cỡ con vật (mục 4.2 của bài)
 
@@ -105,3 +95,90 @@ Dòng cố định 15% ghi độ chính xác; các dòng khác ghi mức hơn so
 | Serengeti, 44 | từ 256 | 3,001 | −0.51 ± 0.87 | −0.87 ± 0.98 | −0.32 ± 1.24 | −0.34 ± 0.88 |
 
 Cạnh con vật: căn bậc hai của diện tích khung, đo khi cạnh dài của ảnh là 1.024 điểm ảnh. Chỉ tính vị trí có từ 10 vùng cắt thuộc nhóm.
+
+## Số phụ. Học lại với cắt ngẫu nhiên, mức đổi ở α = 1,00 (mục 4.3 của bài)
+
+| Mạng | Kiểm ở đâu | Cách học cũ, ba lần chạy | Cắt ngẫu nhiên, một lần chạy | Mức giảm nhẹ đi | Độ chính xác ở α = 0,15: cũ, mới (%) |
+|---|---|---|---|---|---|
+| ViT-S | Caltech, 9 | −7.24 ± 3.45 | −3.80 ± 3.22 | +3.43 ± 1.28 | 88.53, 89.21 |
+| ViT-S | Caltech, 53 | −5.51 ± 1.83 | −4.29 ± 1.90 | +1.22 ± 1.19 | 83.41, 84.51 |
+| ResNet-50 | Caltech, 9 | −6.02 ± 2.88 | −4.12 ± 3.02 | +1.89 ± 2.13 | 83.29, 82.82 |
+| ResNet-50 | Caltech, 53 | −5.46 ± 2.05 | −1.62 ± 2.00 | +3.84 ± 1.70 | 76.56, 76.18 |
+
+Cách học cũ: 5 vòng, chỉ lật ngang. Cách mới: 10 vòng, thêm RandomResizedCrop với tham số mặc định của torchvision.
+
+## Số phụ. Phóng cả vùng cắt 15% và 100% từ 224 lên 518, không thêm chi tiết, 53 vị trí Caltech (mục 4.4)
+
+| Mạng | α = 0,15 được | α = 1,00 được | Hơn nhau | 1,00 − 0,15 trước khi phóng | 1,00 − 0,15 sau khi phóng |
+|---|---|---|---|---|---|
+| ViT-B | +0.71 ± 0.85 | +4.42 ± 1.33 | +3.72 ± 1.29 | −3.79 ± 1.69 | −0.07 ± 1.52 |
+| ViT-S | +2.79 ± 1.21 | +7.13 ± 1.69 | +4.34 ± 1.59 | −5.25 ± 1.78 | −0.91 ± 1.58 |
+
+## Số phụ. Các phép so khác với ảnh vào 518 (mục 4.4)
+
+| Phép so | Mạng | Caltech, 9 | Caltech, 53 | Serengeti, 44 |
+|---|---|---|---|---|
+| Thêm chi tiết thật ở 518 | ViT-B | +0.08 ± 0.47 | +0.75 ± 0.85 | +0.29 ± 0.31 |
+| Thêm chi tiết thật ở 518 | ViT-S | −0.33 ± 0.91 | +0.25 ± 0.67 | −0.11 ± 0.40 |
+| Cùng khoảng 172 điểm ảnh, α từ 0,15 lên 1,00 | ViT-B | +0.01 ± 1.79 | +1.39 ± 1.34 | +2.10 ± 0.69 |
+| Cùng khoảng 172 điểm ảnh, α từ 0,15 lên 1,00 | ViT-S | −1.12 ± 1.57 | +2.13 ± 1.52 | +2.33 ± 0.91 |
+| 1,00 − 0,15, cả hai ở 518 | ViT-B | – | +0.67 ± 1.42 | +2.08 ± 0.77 |
+| 1,00 − 0,15, cả hai ở 518 | ViT-S | – | −0.48 ± 1.32 | +2.23 ± 0.83 |
+| Ảnh vào 518 thay vì 224, α = 1,00 | ResNet-50 | −3.00 ± 3.27 | −2.71 ± 2.06 | – |
+| Ảnh vào 518 thay vì 224, α = 0,15 | ResNet-50 | −13.08 ± 3.13 | −6.77 ± 3.17 | – |
+| Chỉ phóng từ 224 lên 518, α = 1,00 | ResNet-50 | −2.18 ± 4.08 | −4.22 ± 1.67 | – |
+| Thêm chi tiết thật ở 518 | ResNet-50 | −0.82 ± 1.96 | +1.51 ± 1.39 | – |
+| Cùng khoảng 172 điểm ảnh, α từ 0,15 lên 1,00 | ResNet-50 | −11.88 ± 3.43 | −7.44 ± 1.89 | – |
+
+ResNet-50 không chạy ở Serengeti.
+
+## Số phụ. Lớp cuối học ở α = 0,15, kiểm ở α khác, 9 vị trí Caltech (mục 4.7)
+
+| Mạng | kiểm 0% | kiểm 5% | kiểm 10% | kiểm 20% | kiểm 25% | kiểm 40% | kiểm 60% | kiểm 100% | học và kiểm 100% |
+|---|---|---|---|---|---|---|---|---|---|
+| ViT-B | −0.31 ± 0.62 | −0.00 ± 0.38 | −0.02 ± 0.37 | −0.32 ± 0.70 | −0.73 ± 0.82 | −2.20 ± 1.52 | −3.49 ± 2.02 | −7.15 ± 3.63 | −6.35 ± 3.85 |
+| ViT-S | −0.14 ± 1.32 | −0.10 ± 0.78 | −0.03 ± 0.61 | −0.55 ± 0.57 | −1.06 ± 0.91 | −2.94 ± 2.13 | −4.94 ± 3.56 | −9.24 ± 6.05 | −9.10 ± 3.57 |
+| ResNet-50 | −1.61 ± 1.00 | −0.72 ± 0.64 | −0.18 ± 0.44 | −0.47 ± 0.91 | −0.56 ± 1.15 | −2.43 ± 1.92 | −5.18 ± 3.17 | −10.45 ± 5.03 | −8.88 ± 4.40 |
+
+So với học và kiểm cùng ở 15%.
+
+## Số phụ. Cửa sổ vuông làm giảm thêm bao nhiêu so với cửa sổ theo khung, α = 1,00 (mục 4.7)
+
+| Bộ ảnh | Khung bao | ViT-B | ViT-S | ResNet-50 | BioCLIP 2 |
+|---|---|---|---|---|---|
+| Caltech, 53 | dẹt, tỉ lệ cạnh từ 1,5 | −4.42 ± 2.11 | −5.89 ± 3.05 | −7.55 ± 2.80 | −4.32 ± 1.57 |
+| Caltech, 53 | gần vuông | −1.20 ± 1.78 | −2.12 ± 2.47 | −4.01 ± 2.37 | −1.30 ± 1.34 |
+| Caltech, 53 | hiệu, cùng vị trí | −3.41 ± 2.52 | −4.05 ± 3.29 | −3.13 ± 2.68 | −2.97 ± 1.94 |
+| Serengeti, 44 | dẹt, tỉ lệ cạnh từ 1,5 | −0.96 ± 1.27 | −2.50 ± 1.89 | −1.16 ± 2.12 | −1.74 ± 1.61 |
+| Serengeti, 44 | gần vuông | −0.45 ± 0.71 | −0.34 ± 0.77 | −0.04 ± 1.41 | +0.10 ± 0.90 |
+| Serengeti, 44 | hiệu, cùng vị trí | −0.62 ± 1.55 | −2.25 ± 2.13 | −0.66 ± 2.22 | −1.56 ± 1.89 |
+
+Chỉ tính vị trí có từ 10 vùng cắt thuộc nhóm.
+
+## Số phụ. Chọn độ rộng riêng cho bốn nhóm cỡ con vật, so với một độ rộng chọn chung (mục 4.8)
+
+| Bộ ảnh | ViT-B | ViT-S | ResNet-50 | BioCLIP 2 | Trung bình bốn mạng |
+|---|---|---|---|---|---|
+| Caltech, 9 | −0.26 ± 0.54 | +0.13 ± 0.43 | −0.21 ± 0.68 | +0.18 ± 0.70 | −0.04 ± 0.15 |
+| Caltech, 53 | −0.31 ± 0.58 | −0.64 ± 0.71 | +0.17 ± 0.96 | −0.28 ± 1.03 | −0.26 ± 0.48 |
+| Serengeti, 44 | +0.37 ± 0.55 | +0.53 ± 0.69 | +0.57 ± 0.69 | −0.01 ± 0.44 | +0.36 ± 0.31 |
+
+Cả hai cách đều chọn trên vị trí học để riêng.
+
+## Số phụ. Mức đổi ở α = 1,00 khi bỏ chim và gặm nhấm, 53 vị trí Caltech (mục 4.1)
+
+| Loài | ViT-B | ViT-S | ResNet-50 | ViT-L | CLIP ViT-L | BioCLIP 2 | ViT-S, học lại | ResNet-50, học lại |
+|---|---|---|---|---|---|---|---|---|
+| Đủ loài | −3.45 ± 1.44 | −5.02 ± 1.66 | −4.30 ± 1.82 | −2.70 ± 1.35 | −2.26 ± 1.96 | +2.90 ± 1.29 | −5.01 ± 1.74 | −4.79 ± 2.27 |
+| Bỏ chim và gặm nhấm | −2.12 ± 1.36 | −3.57 ± 1.53 | −2.61 ± 1.84 | −1.32 ± 1.42 | −0.74 ± 1.50 | +3.81 ± 1.51 | −3.61 ± 1.57 | −3.09 ± 2.09 |
+
+Tính trên 44 vị trí còn từ 20 vùng cắt sau khi bỏ.
+
+## Số phụ. Mạng lớn hơn so với bỏ phiếu chín độ rộng (mục 5)
+
+| Bộ ảnh | ViT-L hơn ViT-B | ViT-B bỏ phiếu hơn ViT-B | ViT-L hơn ViT-B bỏ phiếu |
+|---|---|---|---|
+| Caltech, 53 | +4.60 ± 1.13 | +1.49 ± 0.48 | +3.11 ± 1.20 |
+| Serengeti, 44 | +2.47 ± 0.84 | +1.91 ± 0.40 | +0.56 ± 0.85 |
+
+Mọi mạng đều đóng băng, một lượt ở α = 0,15 nếu không ghi bỏ phiếu.

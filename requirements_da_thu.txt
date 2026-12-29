@@ -1,0 +1,6 @@
+# Đúng các bản đã dùng để tính số trong kho, với Python 3.13
+numpy==2.5.2
+pandas==2.3.3
+scipy==1.18.1
+matplotlib==3.10.8
+pillow==12.3.0
