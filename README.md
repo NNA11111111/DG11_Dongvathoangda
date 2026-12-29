@@ -39,10 +39,11 @@ Mỗi nhóm đang chọn một kiểu, từ 0% đến 50%, và ít khi kiểm tr
 
 ## 2. Kết quả chính
 
-- **Với ảnh vào 224 điểm ảnh, đệm 100% làm các mạng DINOv2 và ResNet-50 giảm 2,75 đến 5,51 điểm phần trăm** ở 53 vị trí mới của Caltech. Mức giảm này chưa chắc đúng ngoài mười vị trí học đã dùng.
-- **Với hai mạng DINOv2 đã kiểm, mức giảm chủ yếu do con vật hiện nhỏ đi trong ảnh vào, không phải do mất chi tiết.** Chỉ phóng vùng cắt từ 224 lên 518 điểm ảnh, không thêm chi tiết nào, đã tăng 4,42 điểm (ViT-B) và 7,13 điểm (ViT-S) ở 53 vị trí mới của Caltech. Thêm chi tiết thật thì không tăng rõ ở nhóm vị trí nào.
+- **Với ảnh vào 224 điểm ảnh, đệm 100% thay vì 15% làm các mạng DINOv2 và ResNet-50 giảm 2,75 đến 5,51 điểm phần trăm** ở 53 vị trí mới của Caltech, khi học từ mười vị trí.
+- **Đổi vị trí học thì kết luận vẫn đứng, nhưng mức giảm nhỏ hơn.** Học từ khoảng 66 vị trí, ba mạng đóng băng vẫn giảm rõ 1,94 đến 3,58 điểm ở đúng 53 vị trí đó, và BioCLIP 2 vẫn tăng. Rút 100 bộ mười vị trí khác nhau thì bộ nào ba mạng này cũng giảm, nhưng nhiều hay ít còn tùy bộ. Bộ mười vị trí gốc thuộc loại giảm nhiều.
+- **Với hai mạng DINOv2 đã kiểm, mức giảm chủ yếu do con vật hiện nhỏ đi trong ảnh vào, không phải do mất chi tiết.** Chỉ phóng vùng cắt từ 224 lên 518 điểm ảnh, không thêm chi tiết nào, đã tăng 4,42 điểm (ViT-B) và 7,13 điểm (ViT-S) ở 53 vị trí mới của Caltech. Thêm chi tiết thật thì không tăng rõ ở nhóm vị trí nào. Với ResNet-50 thì phóng to không giúp, mà còn làm giảm 4,22 điểm.
 - **Ở Serengeti, tính trung bình thì đệm 100% không gây giảm rõ,** và sáu trong chín mạng tốt hơn rõ. Con vật nhỏ được lợi 6,8 đến 11,0 điểm, một số con lớn hơn lại bị giảm. Cắt sát con vật, không đệm, thì bảy trong tám mạng kém đi.
-- **Độ rộng tốt nhất tùy mạng, bộ ảnh và cỡ con vật,** nên thử trên vị trí để riêng. Không thử được thì 10 đến 15% là mức mặc định hợp lý, không phải mức tối ưu.
+- **Độ rộng tốt nhất tùy mạng, bộ ảnh và cỡ con vật,** nên thử trên vị trí để riêng. Không thử được thì chọn trong khoảng 10 đến 25%: bốn mức đã thử ở đoạn này cho kết quả gần như ngang nhau, mỗi mức kém mức tốt nhất khoảng một điểm tính trung bình.
 - **Đưa cả khung ảnh vào, không cắt,** kém đệm 15% từ 15,8 đến 23,8 điểm ở 53 vị trí mới của Caltech.
 
 ![Độ chính xác thay đổi theo độ rộng](5_hinh/fig2_width.png)
@@ -64,8 +65,8 @@ flowchart LR
 
 | Thư mục, tệp | Bên trong | Dung lượng |
 |---|---|---|
-| [`1_notebook/`](1_notebook) | Tám notebook Kaggle: tải ảnh, cắt, trích đặc trưng, học lớp phân loại, học lại toàn mạng | 2,2 MB |
-| [`2_du_lieu_ket_qua/`](2_du_lieu_ket_qua) | Danh sách vùng cắt và dự đoán của từng vùng, từng mạng, từng lần chạy | khoảng 180 MB |
+| [`1_notebook/`](1_notebook) | Chín notebook Kaggle: tải ảnh, cắt, trích đặc trưng, học lớp phân loại, học lại toàn mạng | 2,3 MB |
+| [`2_du_lieu_ket_qua/`](2_du_lieu_ket_qua) | Danh sách vùng cắt và dự đoán của từng vùng, từng mạng, từng lần chạy | khoảng 190 MB |
 | [`3_phan_tich/`](3_phan_tich) | Mã tính mọi con số từ dự đoán thô, và kết quả đã tính (`so_lieu_*.json`) | 1 MB |
 | [`4_gia_thuyet/`](4_gia_thuyet) | Bốn tệp giả thuyết ghi trước khi có kết quả, danh sách vị trí mới | 0,7 MB |
 | [`5_hinh/`](5_hinh) | Hình và mã vẽ | 2 MB |
@@ -105,7 +106,9 @@ Muốn xem từng phần thì vào `3_phan_tich` chạy từng tệp. Tệp sau 
 | `phan_tich_v18.py` | Điểm ảnh trên con vật so với lượng nền, ảnh nguyên khung | như trên |
 | `phan_tich_v19.py` | Mức đổi ở đệm 100% theo cỡ con vật | 2, 3, 5 |
 | `phan_tich_v20.py` | Phóng ảnh 224 lên 518 điểm ảnh, không thêm chi tiết | 2, 5, 6, 9 |
-| `bang_trong_bai.py` | In năm bảng số chính và một bảng phụ | |
+| `phan_tich_v21.py` | Thua so với độ rộng tốt nhất ở từng mức, ảnh 518 px ở đệm 15%, học với độ rộng ngẫu nhiên rồi kiểm ở 100%, viền mờ, cỡ con vật khi cắt vuông | 2, 3, 5, 6, 7, 9 |
+| `phan_tich_dot10.py` | Đổi mười vị trí học ở Caltech, phóng ảnh với ResNet-50 | 2, 3, 5, 6, 7, 10 |
+| `bang_trong_bai.py` | In sáu bảng số chính và một bảng phụ | |
 
 Số trong tên tệp chỉ là thứ tự viết, nên có chỗ nhảy số.
 
@@ -115,9 +118,10 @@ Số trong tên tệp chỉ là thứ tự viết, nên có chỗ nhảy số.
 |---|---|
 | Bảng 1 | `bang_trong_bai.py` (tính thẳng từ danh sách và dự đoán) |
 | Bảng 2 | `phan_tich_v15.py`, cột Macro-F1 từ `phan_tich_v16.py` |
-| Bảng 3 | `phan_tich_v18.py`, `phan_tich_v20.py` |
+| Bảng 3 | `phan_tich_v18.py`, `phan_tich_v20.py`, dòng ResNet-50 từ `phan_tich_dot10.py` |
 | Bảng 4 | `phan_tich_v10.py` |
-| Bảng 5 | `phan_tich_v15.py`, `phan_tich_v16.py` |
+| Bảng 5 | `phan_tich_dot10.py`, dòng đầu từ `phan_tich_v15.py` |
+| Bảng 6 | `phan_tich_v15.py` |
 | Hình 1, Hình 2 | `5_hinh/ve_hinh_1.py`, `5_hinh/ve_hinh_2.py` |
 
 ## 5. Chạy lại từ đầu trên Kaggle
@@ -140,8 +144,9 @@ Mỗi notebook tự tải ảnh và trọng số. Cần tài khoản Kaggle đã
 | `dot6_hoc_lai_toan_mang` | Học lại ViT-S và ResNet-50, LoRA cho BioCLIP 2, ViT-L | `DG11_dot6.zip` | 5 đến 6 giờ |
 | `dot7_do_rong_ngau_nhien` | Học với độ rộng ngẫu nhiên, cắt vuông, viền mờ, bỏ từng vị trí học | `DG11_dot7.zip` | gần 6 giờ |
 | `dot9_phong_anh` | Phóng chính vùng cắt đệm 100% từ 224 lên 518 px, để tách "con vật hiện to hơn" khỏi "nhiều chi tiết hơn" | `DG11_dot9.zip` | khoảng một giờ |
+| `dot10_doi_vi_tri_hoc` | Đổi mười vị trí học ở Caltech (100 bộ rút ngẫu nhiên, và học từ khoảng 66 vị trí), phóng ảnh với ResNet-50 | `DG11_dot10.zip` | khoảng 45 phút |
 
-Không có đợt 8: đợt này đã soạn nhưng không chạy.
+Không có đợt 8: đợt này đã soạn nhưng không chạy. Phần đổi vị trí học của nó chuyển sang đợt 10.
 
 Môi trường đã chạy: torch 2.11.0, timm 1.0.28, numpy 2.1.3, scipy 1.16.3.
 
@@ -187,13 +192,15 @@ Tên có dạng `<tập>_<mạng>_<kiểu cắt>.npy`. Mỗi hàng là một l�
 | Ký hiệu | Vùng cắt | Danh sách |
 |---|---|---|
 | `pred`, `pred2` | 35.486 vùng kiểm của CCT20 | `ds.json`, bỏ các dòng `split = train` |
-| `p5`, `p6`, `p7`, `p9` | 18.786 vùng của TRANS Test (9 vị trí mới) | `ds.json`, `split = trans_test` |
+| `p5`, `p6`, `p7`, `p9`, `p10` | 18.786 vùng của TRANS Test (9 vị trí mới) | `ds.json`, `split = trans_test` |
 | `f5` | 16.700 vùng kiểm còn lại của CCT20 | `ds_phu.json` |
-| `moi`, `m5`, `m6`, `m7`, `m9` | 10.542 vùng ở vị trí mới của Caltech | `ds_moi.json` |
+| `moi`, `m5`, `m6`, `m7`, `m9`, `m10` | 10.542 vùng ở vị trí mới của Caltech | `ds_moi.json` |
 | `e5`, `e6`, `e7`, `e9` | 7.299 vùng kiểm của Serengeti | `ds_ser.json`, `split = kiem` |
 | `u5`, `v5` | TRANS Test và vị trí mới, dùng khung MegaDetector | `ds_gonm.json`, `ds_moim.json` |
 | `s7` | Vị trí mới, ảnh học thu nhỏ cùng cách với ảnh kiểm | `ds_moi.json` |
 | `b7` | Vị trí mới, bỏ lần lượt từng vị trí học: 10 lần bỏ × 3 lần chạy × 10.542 vùng | `ds_moi.json` |
+| `t10r` | Đổi vị trí học, 100 lần rút mười vị trí: 100 lần × 5.057 vùng ở 42 vị trí kiểm cố định | `ds_vt.json`, chỉ các vị trí `kiem_rut` trong `vt_chia.json` |
+| `t10c` | Đổi vị trí học, năm lần chia năm phần: 5 lần chia × 3 lần chạy × 29.867 vùng của 83 vị trí | `ds_vt.json` |
 | `noi` | 1.000 vùng để so hai cách thu nhỏ ảnh | `ds_noi.json` |
 | `dolr` | Thử bốn tốc độ học, 10 và 30 vòng | |
 
@@ -204,7 +211,9 @@ Tên có dạng `<tập>_<mạng>_<kiểu cắt>.npy`. Mỗi hàng là một l�
 | `b`, `s`, `v` | DINOv2 ViT-B/14, ViT-S/14, ViT-L/14 |
 | `r` | ResNet-50 |
 | `l`, `c` | CLIP ViT-L/14 (LAION-2B), BioCLIP 2 |
-| `x`, `y` | ViT-B/14 và ViT-S/14 với ảnh vào 518 px |
+| `x`, `y`, `z` | ViT-B/14, ViT-S/14 và ResNet-50 với ảnh vào 518 px |
+
+Riêng `t10r` và `t10c` dùng danh sách 12 lớp, lấy từ `ds_vt_du.json`. Tệp `vt_chia.json` ghi mười vị trí học của từng lần rút (`rut`), 42 vị trí kiểm (`kiem_rut`) và cách chia năm phần (`phan`).
 
 **Kiểu cắt:**
 
@@ -258,15 +267,16 @@ Bảy giả thuyết được viết ra trước khi có kết quả. Bốn tệ
 | H6 | Gộp bốn độ rộng hơn một độ rộng 15% | Đạt | `GIA_THUYET_FINETUNE.md` |
 | H7 | Học với độ rộng ngẫu nhiên không kém độ rộng 15% quá 1 điểm | **Không đạt** (ba trong bốn phép so đạt) | `GIA_THUYET_DOT_7.md` |
 
-Các phép so ở ảnh 518 px, kể cả đợt 9, nghĩ ra sau khi đã có kết quả, nên chỉ là thăm dò. Riêng cách đọc kết quả đợt 9 thì chốt trước khi chạy, ghi ở ô đầu của notebook.
+Các phép so ở ảnh 518 px, kể cả đợt 9, nghĩ ra sau khi đã có kết quả, nên chỉ là thăm dò. Phép thử đổi vị trí học ở đợt 10 cũng nghĩ ra sau. Riêng cách đọc kết quả đợt 9 và đợt 10 thì chốt trước khi chạy, ghi ở ô đầu của mỗi notebook.
 
 ## 9. Giới hạn cần biết
 
-- **Kết quả Caltech dựa trên một bộ mười vị trí học.** Tính cả sai số do chọn mười vị trí này thì trong ba mạng đã kiểm, chỉ ViT-B còn giảm rõ, và chỉ vừa đủ.
-- **Phép thử phóng ảnh** chỉ làm với hai mạng DINOv2 đóng băng. Ảnh phóng to cũng chia thành nhiều mảnh hơn, nên chưa tách được cỡ con vật khỏi số mảnh.
+- **Ở Caltech, chỉ mạng đóng băng ở đệm 15% và 100% được thử với vị trí học khác** (đợt 10). Phần học lại mạng, ảnh 518 px và gộp độ rộng vẫn dựa trên mười vị trí học gốc.
+- **Chỉ học từ mười vị trí thì mức giảm tùy bộ nào.** Tính cả sai số do chọn vị trí học, khoảng tin cậy cho một bộ bất kỳ chỉ không chứa 0 ở ViT-S.
+- **Phóng ảnh lấy lại được điểm chỉ thấy ở hai mạng DINOv2.** Các mạng này từng được học với ảnh 518 px, còn ResNet-50 ở đây học với ảnh 176 px. Ảnh phóng to cũng chia thành nhiều mảnh hơn, nên chưa tách được cỡ con vật khỏi số mảnh.
 - **Chỉ có hai bộ ảnh**, khác nhau về loài, máy ảnh và số vị trí học. Chưa có ảnh rừng Việt Nam.
-- **Khung bao do người vẽ**, hoặc là khung máy khớp với khung người vẽ. Chưa tính lỗi của máy phát hiện.
-- **Chưa thử** SpeciesNet, DINOv3, cắt ngẫu nhiên khi học, và ảnh nguyên khung ở Serengeti.
+- **Khung bao do người vẽ**, hoặc là khung máy khớp với khung người vẽ. Chưa tính con vật bị máy bỏ sót hay khung báo nhầm.
+- **Chưa thử** SpeciesNet, DINOv3, cắt ngẫu nhiên theo kiểu thường dùng khi học, và ảnh nguyên khung ở Serengeti.
 - **Vì sao hai bộ ảnh cho kết quả khác nhau** thì phần lớn vẫn chưa giải thích được.
 
 ## 10. Giấy phép và trích dẫn

@@ -43,8 +43,12 @@ Gộp mọi vùng cắt, trung bình ± độ lệch chuẩn qua mười lần c
 | Cùng vùng cắt ở 518, thêm chi tiết thật | ViT-S | −0.33 ± 0.91 | +0.25 ± 0.67 | −0.11 ± 0.40 |
 | Cùng khoảng 172 điểm ảnh, α từ 0,15 lên 1,00 | ViT-B | +0.01 ± 1.79 | +1.39 ± 1.34 | +2.10 ± 0.69 |
 | Cùng khoảng 172 điểm ảnh, α từ 0,15 lên 1,00 | ViT-S | −1.12 ± 1.57 | +2.13 ± 1.52 | +2.33 ± 0.91 |
+| Cùng vùng cắt (α = 1,00), cạnh khung từ 75 lên 173 điểm ảnh | ResNet-50 | −3.00 ± 3.27 | −2.71 ± 2.06 | – |
+| Cùng vùng cắt, chỉ phóng từ 224 lên 518, không thêm chi tiết | ResNet-50 | −2.18 ± 4.08 | −4.22 ± 1.67 | – |
+| Cùng vùng cắt ở 518, thêm chi tiết thật | ResNet-50 | −0.82 ± 1.96 | +1.51 ± 1.39 | – |
+| Cùng khoảng 172 điểm ảnh, α từ 0,15 lên 1,00 | ResNet-50 | −11.88 ± 3.43 | −7.44 ± 1.89 | – |
 
-Dòng thứ hai cộng dòng thứ ba bằng dòng thứ nhất. Bài chỉ in dòng thứ nhất, thứ hai và thứ tư.
+Với mỗi mạng, phép so thứ hai cộng phép so thứ ba bằng phép so thứ nhất. Bài in phép so thứ nhất, thứ hai và thứ tư. ResNet-50 (đợt 10) không chạy ở Serengeti.
 
 ## Bảng 4. Tách mức đổi ở α = 1,00
 
@@ -59,7 +63,21 @@ Dòng thứ hai cộng dòng thứ ba bằng dòng thứ nhất. Bài chỉ in d
 | Serengeti, 44 | Nền thật | +3.69 ± 0.99 | +3.47 ± 0.82 | +3.84 ± 1.34 | +5.53 ± 0.98 |
 | Serengeti, 44 | Tổng | +0.85 ± 0.77 | +1.14 ± 1.21 | +0.72 ± 1.28 | +2.25 ± 1.00 |
 
-## Bảng 5. Các cách chọn hoặc gộp độ rộng
+## Bảng 5. Mức đổi ở α = 1,00 tại Caltech khi đổi vị trí học
+
+| Học ở đâu | Kiểm ở đâu | ViT-B | ViT-S | ResNet-50 | BioCLIP 2 |
+|---|---|---|---|---|---|
+| Mười vị trí gốc | 53 vị trí | −3.79 ± 1.69 | −5.25 ± 1.78 | −4.73 ± 1.73 | +2.22 ± 1.78 |
+| Khoảng 66 vị trí | Đúng 53 vị trí đó | −1.94 ± 1.27 | −2.51 ± 1.43 | −3.58 ± 1.97 | +2.55 ± 1.31 |
+| Khoảng 66 vị trí | Cả 73 vị trí | −2.74 ± 1.01 | −3.83 ± 1.26 | −4.78 ± 1.61 | +2.29 ± 0.98 |
+| Một bộ mười vị trí bất kỳ | 42 vị trí | −2.69 ± 2.97 | −4.29 ± 3.94 | −2.71 ± 3.98 | +1.87 ± 3.15 |
+| Số bộ bị giảm trong 100 bộ rút | 42 vị trí | 100 | 100 | 100 | 6 |
+| Thấp nhất đến cao nhất trong 100 bộ | 42 vị trí | −5.5 đến −0.5 | −10.5 đến −1.0 | −7.5 đến −0.1 | −0.8 đến +4.8 |
+| Số bộ có mức đổi thấp hơn bộ gốc, trong 100 bộ | 42 vị trí | 18 | 24 | 11 | 52 |
+
+Mạng đóng băng, ảnh 224 px. Dòng thứ tư là khoảng tin cậy cho một bộ mười vị trí bất kỳ, gồm cả sai số do chọn vị trí học và do vị trí kiểm.
+
+## Bảng 6. Các cách chọn hoặc gộp độ rộng
 
 | Nhóm mạng | Cách | Số lượt chạy | Caltech, 9 | Caltech, 53 | Serengeti, 44 |
 |---|---|---|---|---|---|

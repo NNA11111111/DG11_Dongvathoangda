@@ -1,0 +1,51 @@
+# Đợt 10: đổi mười vị trí học ở Caltech, và phóng ảnh với ResNet-50. Cách đọc chốt trước khi chạy, ở ô đầu 1_notebook/dot10_doi_vi_tri_hoc.ipynb. Tính từ dự đoán thô rồi so với tk10.json của notebook.   python phan_tich_dot10.py  ->  so_lieu_dot10.json
+# Mục bo_goc, cung_53 và cach_bo làm thêm sau khi thấy kết quả, chỉ để đặt bộ mười vị trí gốc cạnh các bộ khác.
+import io, json, sys, zipfile, numpy as np, pandas as pd; from pathlib import Path; from scipy import stats
+O = Path(__file__).resolve().parent; Z = zipfile.ZipFile(O.parent / '2_du_lieu_ket_qua' / 'DG11_dot10.zip'); js = lambda t: json.loads(Z.read(f'kq/{t}.json')); npy = lambda t: np.load(io.BytesIO(Z.read(f'kq/{t}.npy'))).astype(int)
+g = {'__file__': str(O / 'phan_tich_v16.py'), '__name__': 'v16'}; exec(compile((O / 'phan_tich_v16.py').read_text(encoding='utf-8').split('# ---- không đệm so với 15%')[0], 'v16', 'exec'), g); du, X, giu, y0 = [g[k] for k in ('du', 'X', 'giu', 'y')]
+def tom(x):
+    x = pd.Series(x).dropna(); n, tb, se = len(x), x.mean(), x.sem(); a, b = stats.t.ppf([.975, .95], n - 1); return dict(tb=float(tb), kt95=[float(tb - a * se), float(tb + a * se)], kt90=[float(tb - b * se), float(tb + b * se)], p=float(2 * stats.t.sf(abs(tb / se), n - 1)), giam=int((x < 0).sum()), n=n)
+M4 = dict(b='ViT-B', s='ViT-S', r='ResNet-50', c='BioCLIP 2'); C, VT, DU = js('vt_chia'), js('ds_vt'), js('ds_vt_du'); ra = dict(T={}, Z={})
+D = pd.DataFrame([dict(id=str(r['id']), loc=str(r['loc']), cat=r['cat'], nhom=r['nhom']) for r in VT]); lop = {c: i for i, c in enumerate(sorted({r['cat'] for r in DU}))}; D['y'] = D['cat'].map(lop); dem = pd.Series([str(r['loc']) for r in DU]).value_counts()
+K = D[D['loc'].isin(C['kiem_rut'])].reset_index(drop=True); hoc = [set(z) for z in C['rut']]; assert all(not (h & set(C['kiem_rut'])) and len(h) == 10 for h in hoc); kho = set().union(*hoc)
+du_lop = np.array([[D[D['loc'].isin(h)]['y'].value_counts().get(c, 0) >= 10 for c in range(len(lop))] for h in hoc])
+goc_ = {str(r['id']): i for i, r in enumerate(X['c53'])}   # vùng của 53 vị trí mới, để ghép với dự đoán của bộ mười vị trí gốc
+nhom = D.drop_duplicates('loc').set_index('loc')['nhom']; CUNG = [l for l in C['kiem_rut'] if nhom.get(l) == 'moi' and dem[l] >= 20]
+def dung_goc(m, v, ids): p = du(m, v, 'c53').astype(int) == y0['c53']; return p.mean(0)[[goc_[i] for i in ids]]
+for m in M4:
+    q = ra['T'][m] = {}
+    # T1: mỗi lần rút, chênh lệch theo từng vị trí kiểm
+    a, b = npy(f't10r_{m}_p15') == K['y'].values, npy(f't10r_{m}_p100') == K['y'].values; bang = []
+    for k in range(100): w = du_lop[k][K['y'].values]; bang.append((pd.Series(100. * (b[k][w].astype(float) - a[k][w].astype(float))).groupby(K['loc'].values[w]).mean()))
+    B = pd.concat(bang, axis=1).T.reset_index(drop=True); lan, vt_ = B.mean(1), B.mean(0); v1, v2 = lan.var() / (1 - 10 / len(kho)), vt_.var() / len(vt_); bac = (v1 + v2) ** 2 / (v1 ** 2 / (len(kho) - 1) + v2 ** 2 / (len(vt_) - 1)); h = stats.t.ppf(.975, bac) * (v1 + v2) ** .5; tl = [tom(B.iloc[k]) for k in range(100)]
+    q['T1'] = dict(tb=float(lan.mean()), kt95=[float(lan.mean() - h), float(lan.mean() + h)], so_lan_mat=int((lan < 0).sum()), mat_ro=sum(t['kt95'][1] < 0 for t in tl), loi_ro=sum(t['kt95'][0] > 0 for t in tl), nho=float(lan.min()), lon=float(lan.max()), tv=[float(z) for z in lan.quantile([.1, .5, .9])], se_hoc=float(v1 ** .5), se_kiem=float(v2 ** .5), n_vt=len(vt_), tung_lan=[float(z) for z in lan], p=float(2 * stats.t.sf(abs(lan.mean()) / (v1 + v2) ** .5, bac)))
+    # T2: học từ bốn phần năm số vị trí
+    A15, A100 = [(npy(f't10c_{m}_{v}') == D['y'].values).reshape(15, -1).mean(0) for v in ('p15', 'p100')]; e = pd.DataFrame(dict(loc=D['loc'], a=100 * A15, b=100 * A100)).groupby('loc').mean(); e = e[dem.reindex(e.index) >= 20]; e['d'] = e['b'] - e['a']; e['n'] = nhom.reindex(e.index)
+    q['T2'] = dict(tom(e['d']), acc=dict(p15=float(e['a'].mean()), p100=float(e['b'].mean())), nhom={k: tom(e.loc[e['n'] == k, 'd']) for k in ('cct20', 'moi')})
+    # cùng 53 vị trí, cùng vùng: bộ mười vị trí gốc và khoảng 66 vị trí
+    M = D[D['nhom'] == 'moi']; ii = [i for i, z in zip(M.index, M['id']) if z in goc_]; Mi = D.loc[ii]; dg = 100 * (dung_goc(m, 'p100', Mi['id']) - dung_goc(m, 'p15', Mi['id'])); og = pd.Series(dg).groupby(Mi['loc'].values).mean(); og = og[dem.reindex(og.index) >= 20]; nh = pd.Series(100 * (A100 - A15)[ii]).groupby(Mi['loc'].values).mean().reindex(og.index); q['cung_53'] = dict(goc=tom(og), nhieu=tom(nh), nhe_hon=tom(nh - og), vung=len(ii))
+    # bộ gốc đứng thứ mấy trong 100 lần rút: chỉ ở các vị trí kiểm chung, tính cả vùng thuộc lớp hiếm ở lần rút (tỉ lệ này dưới 0,1%)
+    kk = np.flatnonzero(K['loc'].isin(CUNG) & K['id'].isin(goc_)); lk = K['loc'].values[kk]; go = pd.Series(100 * (dung_goc(m, 'p100', K['id'].values[kk]) - dung_goc(m, 'p15', K['id'].values[kk]))).groupby(lk).mean().mean(); rr = np.array([pd.Series(100. * (b[k][kk].astype(float) - a[k][kk])).groupby(lk).mean().mean() for k in range(100)]); q['bo_goc'] = dict(goc=float(go), tb=float(rr.mean()), nho=float(rr.min()), lon=float(rr.max()), so_bo_thap_hon=int((rr < go).sum()), n_vt=len(set(lk)))
+ra['mo_ta'] = dict(vung=len(D), vi_tri=int(D['loc'].nunique()), kho=len(kho), kiem_T1=len(K['loc'].unique()), kiem_T1_moi=len(CUNG), kiem_T1_tu_20=int((dem.reindex(K['loc'].unique()) >= 20).sum()), lop=len(lop), hoc_T1=float(np.mean([D['loc'].isin(h).sum() for h in hoc])), hoc_T2=[int(83 - len(p)) for p in C['phan'][0]] if isinstance(C['phan'][0], list) else None)
+# Z: ResNet-50 với ảnh 518 px
+for t, k in (('c53', 'm'), ('c9', 'p')):
+    R = js('ds_moi' if t == 'c53' else 'ds_gtt'); L = sorted({r['cat'] for r in js('ds')}); yy = np.array([L.index(r['cat']) for r in R]); lo = np.array([str(r['loc']) for r in R]); moi = lambda n: (npy(f'{k}10_{n}') == yy).mean(0); so = {str(r['id']): i for i, r in enumerate(X[t])}
+    co = [i for i, r in enumerate(R) if str(r['id']) in so]; cot = [so[str(R[i]['id'])] for i in co]; cu = lambda v: (du('r', v, t).astype(int) == y0[t]).mean(0)[cot]; n0 = pd.Series([str(r['loc']) for r in R]).value_counts(); f = lambda d: (s_ := pd.Series(100 * d).groupby(lo[co]).mean())[n0.reindex(s_.index) >= (20 if t == 'c53' else 1)]
+    h1, p1, p0 = [moi(z)[co] for z in ('z_h100', 'z_p100', 'z_p15')]; c1, c0 = cu('p100'), cu('p15'); ra['Z'][t] = dict(acc={n: float(f(x).mean()) for n, x in dict(p15_224=c0, p100_224=c1, h100_518=h1, p100_518=p1, p15_518=p0).items()}, **{n: tom(f(x)) for n, x in dict(phong_to=h1 - c1, chi_tiet=p1 - h1, tong=p1 - c1, loi_15=p0 - c0, rieng_100=p1 - c1 - p0 + c0, rieng_phong=h1 - c1 - p0 + c0, mat_518=p1 - p0, mat_224=c1 - c0, hon_15_224=h1 - c0, them_nen=p1 - c0).items()})
+    if t == 'c53': ra['kiem_may'] = dict(chay_lai=float(100 * moi('r_p100').mean()), dot_truoc=float(100 * (du('r', 'p100', t).astype(int) == y0[t]).mean()), giong=float(100 * (npy('m10_r_p100')[:, co] == du('r', 'p100', t).astype(int)[:, cot]).mean()))
+# khoảng cách giữa hai bộ ảnh khi Caltech cũng học từ khoảng 66 vị trí (Serengeti học từ 178): Welch, thăm dò
+def welch(a, b): va, vb = a.var() / len(a), b.var() / len(b); se = (va + vb) ** .5; bac = (va + vb) ** 2 / (va ** 2 / (len(a) - 1) + vb ** 2 / (len(b) - 1)); d_ = a.mean() - b.mean(); h = stats.t.ppf(.975, bac) * se; return dict(tb=float(d_), kt95=[float(d_ - h), float(d_ + h)])
+ra['cach_bo'] = {}
+for m in 'bsr':
+    ls = np.array([str(r['loc']) for r in X['ser']]); q = pd.Series(100 * ((du(m, 'p100', 'ser').astype(int) == y0['ser']).mean(0) - (du(m, 'p15', 'ser').astype(int) == y0['ser']).mean(0))).groupby(ls).agg(['mean', 'size']); q = q.loc[q['size'] >= 20, 'mean']
+    A15, A100 = [(npy(f't10c_{m}_{v}') == D['y'].values).reshape(15, -1).mean(0) for v in ('p15', 'p100')]; e = pd.Series(100 * (A100 - A15)).groupby(D['loc'].values).mean(); e = e[dem.reindex(e.index) >= 20]; ra['cach_bo'][m] = dict(tat_ca=welch(q, e), moi=welch(q, e[nhom.reindex(e.index) == 'moi']), ser=tom(q))
+# so với bản notebook tự tính
+N = js('tk10'); lech = [abs(ra['T'][m]['T1'][k] - N['T']['mang'][m]['T1'][k]) for m in M4 for k in ('tb', 'se_hoc', 'se_kiem', 'p')] + [abs(ra['T'][m]['T2'][k] - N['T']['mang'][m]['T2'][k]) for m in M4 for k in ('tb', 'p')] + [abs(x - z) for m in M4 for t in ('T1', 'T2') for x, z in zip(ra['T'][m][t]['kt95'], N['T']['mang'][m][t]['kt95'])] + [abs(ra['Z'][t][k]['tb'] - N['Z'][u][k]['tb']) for t, u in (('c53', 'moi'), ('c9', 'gtt')) for k in ('phong_to', 'chi_tiet', 'tong', 'loi_15', 'rieng_100', 'rieng_phong', 'mat_518')]; ra['lech_lon_nhat'] = max(lech); assert max(lech) < 1e-9, max(lech)
+assert all((ra['T'][m]['T1']['so_lan_mat'], ra['T'][m]['T1']['mat_ro'], ra['T'][m]['T1']['loi_ro']) == tuple(N['T']['mang'][m]['T1'][k] for k in ('so_lan_mat', 'so_lan_mat_ro', 'so_lan_loi_ro')) for m in M4)
+(O / 'so_lieu_dot10.json').write_text(json.dumps(ra, ensure_ascii=False, indent=1), encoding='utf-8'); sys.stdout.reconfigure(encoding='utf-8'); s = lambda q: '%+.2f [%+.2f; %+.2f]' % (q['tb'], *q['kt95'])
+print('số tính lại khớp với notebook, lệch lớn nhất %.0e' % max(lech)); print('kiểm máy', ra['kiem_may']); print(ra['mo_ta'])
+for m, q in ra['T'].items():
+    z = q['T1']; print(f'\n{M4[m]}: đệm 100% trừ 15%'); print('  T1, một bộ mười vị trí bất kỳ', s(z), f"p={z['p']:.3f} | mất ở {z['so_lan_mat']}/100 bộ, mất rõ {z['mat_ro']}, lợi rõ {z['loi_ro']} | từ {z['nho']:+.2f} đến {z['lon']:+.2f}, phân vị 10-50-90 {[round(x, 2) for x in z['tv']]} | sai số bộ học {z['se_hoc']:.2f}, vị trí kiểm {z['se_kiem']:.2f}")
+    print('  T2, học từ khoảng 66 vị trí', s(q['T2']), {k: s(x) for k, x in q['T2']['nhom'].items()}, {k: round(x, 2) for k, x in q['T2']['acc'].items()}); c = q['cung_53']; print('  cùng 53 vị trí: bộ gốc', s(c['goc']), '| ~66 vị trí', s(c['nhieu']), '| nhẹ hơn', s(c['nhe_hon'])); print('  bộ gốc so với 100 bộ rút, cùng vị trí kiểm', {k: (round(x, 2) if isinstance(x, float) else x) for k, x in q['bo_goc'].items()})
+print('\nkhoảng cách Serengeti trừ Caltech (học từ khoảng 66 vị trí)', {m: {k: s(x) for k, x in q.items()} for m, q in ra['cach_bo'].items()})
+for t, q in ra['Z'].items(): print('\nZ. ResNet-50,', t, {k: round(x, 2) for k, x in q['acc'].items()}); [print('  ', k, s(x)) for k, x in q.items() if k != 'acc']
